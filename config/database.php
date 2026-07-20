@@ -103,12 +103,6 @@ return [
             // 'trust_server_certificate' => env('DB_TRUST_SERVER_CERTIFICATE', 'false'),
         ],
 
-        /*
-        |--------------------------------------------------------------------------
-        | Oracle (source)
-        |--------------------------------------------------------------------------
-        | Richiede pacchetto: yajra/laravel-oci8
-        */
         'oracle' => [
             'driver' => 'oracle',
             'tns' => env('DB_ORACLE_TNS', ''),
@@ -121,6 +115,18 @@ return [
             'charset' => env('DB_ORACLE_CHARSET', 'AL32UTF8'),
             'prefix' => '',
             'prefix_schema' => '',
+            'edition' => env('DB_ORACLE_EDITION', 'ora$base'),
+            'server_version' => env('DB_ORACLE_SERVER_VERSION', '11g'),
+            'load_balance' => env('DB_ORACLE_LOAD_BALANCE', 'yes'),
+            'max_name_len' => env('ORA_MAX_NAME_LEN', 30),
+            'dynamic' => [],
+            'sessionVars' => [
+                'NLS_TIME_FORMAT' => 'HH24:MI:SS',
+                'NLS_DATE_FORMAT' => 'YYYY-MM-DD HH24:MI:SS',
+                'NLS_TIMESTAMP_FORMAT' => 'YYYY-MM-DD HH24:MI:SS',
+                'NLS_TIMESTAMP_TZ_FORMAT' => 'YYYY-MM-DD HH24:MI:SS TZH:TZM',
+                'NLS_NUMERIC_CHARACTERS' => '.,',
+            ],
         ],
 
     ],
@@ -148,7 +154,7 @@ return [
 
         'options' => [
             'cluster' => env('REDIS_CLUSTER', 'redis'),
-            'prefix' => env('REDIS_PREFIX', Str::slug((string) env('APP_NAME', 'laravel')) . '-database-'),
+            'prefix' => env('REDIS_PREFIX', Str::slug((string) env('APP_NAME', 'laravel')).'-database-'),
             'persistent' => env('REDIS_PERSISTENT', false),
         ],
 
